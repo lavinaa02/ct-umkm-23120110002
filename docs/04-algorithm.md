@@ -141,50 +141,256 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · Data akuarium dan kapasitasnya
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `idAkuarium` (teks), `namaAkuarium` (teks), `kapasitasMaks` (angka), `jumlahHidup` (angka, default `0`), `catatanJenis` (teks), daftar `AKUARIUM`.
+**Output:** Data `AKUARIUM` tersimpan (baru atau diperbarui) dan pesan berhasil, atau pesan galat.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> I["Baca idAkuarium, namaAkuarium, kapasitasMaks, jumlahHidup, catatanJenis"]
+    I --> D1{"namaAkuarium kosong?"}
+    D1 -- "Ya" --> E1["Tampilkan galat: Nama akuarium wajib diisi"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> D2{"kapasitasMaks <= 0 atau jumlahHidup < 0?"}
+    D2 -- "Ya" --> E2["Tampilkan galat: Kapasitas harus > 0 dan stok >= 0"]
+    E2 --> X
+    D2 -- "Tidak" --> D3{"idAkuarium sudah ada di AKUARIUM?"}
+    D3 -- "Ya" --> U1["Perbarui namaAkuarium, kapasitasMaks, catatanJenis pada AKUARIUM"]
+    U1 --> O["Tampilkan data AKUARIUM tersimpan"]
+    D3 -- "Tidak" --> C1["Buat idAkuarium unik dan simpan baris baru ke AKUARIUM"]
+    C1 --> O
+    O --> X
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+SIMPAN_AKUARIUM(idAkuarium, namaAkuarium, kapasitasMaks, jumlahHidup, catatanJenis, AKUARIUM)
+  JIKA namaAkuarium kosong MAKA
+    KEMBALIKAN galat "Nama akuarium wajib diisi"
+  JIKA kapasitasMaks <= 0 ATAU jumlahHidup < 0 MAKA
+    KEMBALIKAN galat "Kapasitas harus lebih dari 0 dan jumlahHidup tidak boleh negatif"
+  JIKA idAkuarium sudah ada di AKUARIUM MAKA
+    AKUARIUM[idAkuarium].namaAkuarium ← namaAkuarium
+    AKUARIUM[idAkuarium].kapasitasMaks ← kapasitasMaks
+    AKUARIUM[idAkuarium].catatanJenis ← catatanJenis
+    KEMBALIKAN AKUARIUM[idAkuarium]
+  SELAIN ITU
+    idBaru ← BUAT_ID_UNIK("AQ", AKUARIUM)
+    barisBaru ← { idAkuarium: idBaru, namaAkuarium, kapasitasMaks, jumlahHidup, catatanJenis }
+    TAMBAHKAN barisBaru ke AKUARIUM
+    KEMBALIKAN barisBaru
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | `kapasitasMaks` = `0` atau `-5` | Galat `"Kapasitas harus lebih dari 0 dan jumlahHidup tidak boleh negatif"`; data tidak disimpan | FW1: kapasitas harus bernilai positif (`03` P2) |
+| K2 | `namaAkuarium` kosong (`""`) | Galat `"Nama akuarium wajib diisi"`; data tidak disimpan | FW1: setiap akuarium harus dapat dikenali |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · Catat ikan masuk/terjual/mati per akuarium
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** `idAkuarium` (teks), `tanggal` (tanggal), `jenisIkan` (teks), `tipeMutasi` (teks: `"masuk"`, `"terjual"`, `"mati"`), `jumlah` (angka), `keterangan` (teks), daftar `AKUARIUM`, daftar `MUTASI_IKAN`.
+**Output:** Baris baru tersimpan di `MUTASI_IKAN` dan `jumlahHidup` pada `AKUARIUM` terkait diperbarui, atau pesan galat.
 
-### FW3 · `<isi: nama fitur>`
+**Flowchart**
 
-`<isi: salin empat bagian seperti FW1>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca idAkuarium, tanggal, jenisIkan, tipeMutasi, jumlah, keterangan"]
+    I --> D1{"idAkuarium ada di AKUARIUM?"}
+    D1 -- "Tidak" --> E1["Tampilkan galat: Akuarium tidak ditemukan"]
+    E1 --> X(["Selesai"])
+    D1 -- "Ya" --> D2{"jenisIkan kosong atau jumlah <= 0?"}
+    D2 -- "Ya" --> E2["Tampilkan galat: Jenis ikan wajib diisi dan jumlah > 0"]
+    E2 --> X
+    D2 -- "Tidak" --> D3{"tipeMutasi salah satu dari masuk, terjual, mati?"}
+    D3 -- "Tidak" --> E3["Tampilkan galat: Tipe mutasi tidak valid"]
+    E3 --> X
+    D3 -- "Ya" --> D4{"tipeMutasi == masuk?"}
+    D4 -- "Ya" --> A1["akuarium.jumlahHidup <- akuarium.jumlahHidup + jumlah"]
+    A1 --> S1["Buat idMutasi unik dan simpan baris ke MUTASI_IKAN"]
+    D4 -- "Tidak" --> D5{"jumlah > akuarium.jumlahHidup?"}
+    D5 -- "Ya" --> E4["Tampilkan galat: Jumlah keluar/mati melebihi stok hidup"]
+    E4 --> X
+    D5 -- "Tidak" --> A2["akuarium.jumlahHidup <- akuarium.jumlahHidup - jumlah"]
+    A2 --> S1
+    S1 --> O["Tampilkan mutasi tersimpan dan jumlahHidup terbaru"]
+    O --> X
+```
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+**Pseudocode**
 
-Input yang dicoba: `<isi>`
+```text
+CATAT_MUTASI_IKAN(idAkuarium, tanggal, jenisIkan, tipeMutasi, jumlah, keterangan, AKUARIUM, MUTASI_IKAN)
+  JIKA idAkuarium tidak ada di AKUARIUM MAKA
+    KEMBALIKAN galat "Akuarium tidak ditemukan"
+  JIKA jenisIkan kosong ATAU jumlah <= 0 MAKA
+    KEMBALIKAN galat "Jenis ikan wajib diisi dan jumlah harus lebih dari 0"
+  JIKA tipeMutasi bukan "masuk" DAN tipeMutasi bukan "terjual" DAN tipeMutasi bukan "mati" MAKA
+    KEMBALIKAN galat "Tipe mutasi tidak valid"
+  akuarium ← AKUARIUM[idAkuarium]
+  JIKA tipeMutasi == "masuk" MAKA
+    akuarium.jumlahHidup ← akuarium.jumlahHidup + jumlah
+  SELAIN ITU
+    JIKA jumlah > akuarium.jumlahHidup MAKA
+      KEMBALIKAN galat "Jumlah keluar/mati melebihi stok hidup di akuarium"
+    akuarium.jumlahHidup ← akuarium.jumlahHidup - jumlah
+  idBaru ← BUAT_ID_UNIK("M", MUTASI_IKAN)
+  mutasiBaru ← { idMutasi: idBaru, idAkuarium, tanggal, jenisIkan, tipeMutasi, jumlah, keterangan }
+  TAMBAHKAN mutasiBaru ke MUTASI_IKAN
+  KEMBALIKAN mutasiBaru, akuarium.jumlahHidup
+```
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
-|---|---|---|
-| `<isi>` | | |
+**Kasus tepi**
 
-Output: `<isi>`
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K3 | `tipeMutasi` = `"mati"` dengan `jumlah` = `10` saat `akuarium.jumlahHidup` = `4` | Galat `"Jumlah keluar/mati melebihi stok hidup di akuarium"`; `jumlahHidup` tetap `4`, mutasi tidak disimpan | Kasus 98: mencegah selisih dan stok hidup menjadi negatif (`03` P1) |
+| K4 | `jumlah` = `0` atau `-2` | Galat `"Jenis ikan wajib diisi dan jumlah harus lebih dari 0"`; mutasi tidak disimpan | FW2: setiap mutasi bernilai positif |
+
+### FW3 · Peringatan akuarium terlalu padat
+
+**Input:** Daftar `AKUARIUM` (`idAkuarium`, `namaAkuarium`, `kapasitasMaks`, `jumlahHidup`).
+**Output:** Daftar `daftarPeringatan` berisi akuarium yang melebihi kapasitas beserta nilai `kelebihan` dan label status kepadatan tiap akuarium, atau pesan jika daftar `AKUARIUM` kosong.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca daftar AKUARIUM"]
+    I --> D1{"Daftar AKUARIUM kosong?"}
+    D1 -- "Ya" --> E1["Tampilkan pesan: Belum ada data akuarium"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> L0["daftarPeringatan <- []"]
+    L0 --> D2{"Masih ada akuarium yang belum dicek?"}
+    D2 -- "Ya" --> D3{"jumlahHidup > kapasitasMaks?"}
+    D3 -- "Ya" --> A1["kelebihan <- jumlahHidup - kapasitasMaks; status <- Terlalu Padat; tambah ke daftarPeringatan"]
+    A1 --> D2
+    D3 -- "Tidak" --> D4{"jumlahHidup == kapasitasMaks?"}
+    D4 -- "Ya" --> A2["status <- Penuh"]
+    A2 --> D2
+    D4 -- "Tidak" --> A3["status <- Aman"]
+    A3 --> D2
+    D2 -- "Tidak" --> O["Tampilkan daftarPeringatan dan status tiap akuarium"]
+    O --> X
+```
+
+**Pseudocode**
+
+```text
+CEK_KEPADATAN_AKUARIUM(AKUARIUM)
+  JIKA AKUARIUM kosong MAKA
+    KEMBALIKAN [], "Belum ada data akuarium"
+  daftarPeringatan ← []
+  UNTUK SETIAP aq DALAM AKUARIUM
+    JIKA aq.jumlahHidup > aq.kapasitasMaks MAKA
+      kelebihan ← aq.jumlahHidup - aq.kapasitasMaks
+      statusPadat ← "Terlalu Padat"
+      TAMBAHKAN { idAkuarium: aq.idAkuarium, namaAkuarium: aq.namaAkuarium, kelebihan, statusPadat } ke daftarPeringatan
+    SELAIN ITU
+      JIKA aq.jumlahHidup == aq.kapasitasMaks MAKA
+        statusPadat ← "Penuh"
+      SELAIN ITU
+        statusPadat ← "Aman"
+  KEMBALIKAN daftarPeringatan
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K5 | Tepat di batas (`jumlahHidup` = `30`, `kapasitasMaks` = `30`) dan satu langkah di luar batas (`jumlahHidup` = `31`, `kapasitasMaks` = `30`) | Saat `30`: `statusPadat` = `"Penuh"`, belum masuk `daftarPeringatan`. Saat `31`: `statusPadat` = `"Terlalu Padat"`, `kelebihan` = `1`, masuk `daftarPeringatan` | FW3 dan `03` P2 (`jumlahHidup > kapasitasMaks`) |
+| K6 | Daftar `AKUARIUM` kosong (`[]`) | Mengembalikan daftar kosong dan pesan `"Belum ada data akuarium"` tanpa error | FW1/FW3: kondisi awal aplikasi kosong |
+
+### FW4 · Tingkat kematian per jenis ikan
+
+**Input:** Daftar `MUTASI_IKAN` (`jenisIkan`, `tipeMutasi`, `jumlah`).
+**Output:** Daftar ringkasan per `jenisIkan` berisi `jenisIkan`, `totalMasuk`, `totalMati`, `tingkatKematian` (persen) dan `catatan`, atau pesan jika `MUTASI_IKAN` kosong.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca daftar MUTASI_IKAN"]
+    I --> D1{"Daftar MUTASI_IKAN kosong?"}
+    D1 -- "Ya" --> E1["Tampilkan pesan: Belum ada catatan mutasi ikan"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> L0["rekap <- {}; hasil <- []"]
+    L0 --> D2{"Masih ada mutasi yang belum dihitung?"}
+    D2 -- "Ya" --> D3{"tipeMutasi == masuk?"}
+    D3 -- "Ya" --> A1["Tambahkan jumlah ke rekap[jenisIkan].totalMasuk"]
+    A1 --> D2
+    D3 -- "Tidak" --> D4{"tipeMutasi == mati?"}
+    D4 -- "Ya" --> A2["Tambahkan jumlah ke rekap[jenisIkan].totalMati"]
+    A2 --> D2
+    D4 -- "Tidak" --> D2
+    D2 -- "Tidak" --> D5{"Masih ada jenisIkan di rekap?"}
+    D5 -- "Ya" --> D6{"totalMasuk > 0?"}
+    D6 -- "Ya" --> A3["tingkatKematian <- (totalMati / totalMasuk) * 100"]
+    A3 --> A5["Tambahkan ringkasan jenisIkan ke hasil"]
+    A5 --> D5
+    D6 -- "Tidak" --> A4["tingkatKematian <- 0; catatan <- Belum ada data masuk"]
+    A4 --> A5
+    D5 -- "Tidak" --> O["Tampilkan hasil tingkat kematian per jenis ikan"]
+    O --> X
+```
+
+**Pseudocode**
+
+```text
+HITUNG_TINGKAT_KEMATIAN(MUTASI_IKAN)
+  JIKA MUTASI_IKAN kosong MAKA
+    KEMBALIKAN [], "Belum ada catatan mutasi ikan"
+  rekap ← {}
+  UNTUK SETIAP m DALAM MUTASI_IKAN
+    JIKA m.jenisIkan tidak ada di rekap MAKA
+      rekap[m.jenisIkan] ← { totalMasuk: 0, totalMati: 0 }
+    JIKA m.tipeMutasi == "masuk" MAKA
+      rekap[m.jenisIkan].totalMasuk ← rekap[m.jenisIkan].totalMasuk + m.jumlah
+    SELAIN ITU JIKA m.tipeMutasi == "mati" MAKA
+      rekap[m.jenisIkan].totalMati ← rekap[m.jenisIkan].totalMati + m.jumlah
+  hasil ← []
+  UNTUK SETIAP jenis DALAM rekap
+    masuk ← rekap[jenis].totalMasuk
+    mati ← rekap[jenis].totalMati
+    JIKA masuk > 0 MAKA
+      persen ← PEMBULATAN((mati / masuk) * 100, 1)
+      catatan ← "Valid"
+    SELAIN ITU
+      persen ← 0
+      catatan ← "Belum ada data masuk"
+    TAMBAHKAN { jenisIkan: jenis, totalMasuk: masuk, totalMati: mati, tingkatKematian: persen, catatan } ke hasil
+  KEMBALIKAN hasil
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K7 | Suatu `jenisIkan` hanya punya mutasi `"mati"` (`jumlah` = `3`) tanpa mutasi `"masuk"` (`totalMasuk` = `0`) | Tidak terjadi error pembagian nol; `tingkatKematian` = `0`, `catatan` = `"Belum ada data masuk"` | Evaluasi batas pembagian nol pada FW4 |
+| K8 | Suatu `jenisIkan` punya mutasi `"masuk"` (`20`) dan `"terjual"` (`8`) tanpa mutasi `"mati"` | `totalMati` = `0`, `tingkatKematian` = `0%`, `catatan` = `"Valid"` | FW4 dan `03` P3 |
+
+### Uji tangan: FW4
+
+Input yang dicoba (`MUTASI_IKAN`):
+1. `M-001`: `jenisIkan` = `"Neon Tetra"`, `tipeMutasi` = `"masuk"`, `jumlah` = `40`
+2. `M-002`: `jenisIkan` = `"Neon Tetra"`, `tipeMutasi` = `"terjual"`, `jumlah` = `10`
+3. `M-003`: `jenisIkan` = `"Neon Tetra"`, `tipeMutasi` = `"mati"`, `jumlah` = `6`
+4. `M-004`: `jenisIkan` = `"Goldfish"`, `tipeMutasi` = `"mati"`, `jumlah` = `2` (belum ada mutasi `"masuk"`)
+
+| Langkah | `rekap["Neon Tetra"]` | `rekap["Goldfish"]` | `hasil` |
+|---|---|---|---|
+| Inisialisasi | tidak ada | tidak ada | `[]` |
+| Proses `M-001` (`Neon Tetra`, `masuk`, `40`) | `{ totalMasuk: 40, totalMati: 0 }` | tidak ada | `[]` |
+| Proses `M-002` (`Neon Tetra`, `terjual`, `10`) | `{ totalMasuk: 40, totalMati: 0 }` | tidak ada | `[]` |
+| Proses `M-003` (`Neon Tetra`, `mati`, `6`) | `{ totalMasuk: 40, totalMati: 6 }` | tidak ada | `[]` |
+| Proses `M-004` (`Goldfish`, `mati`, `2`) | `{ totalMasuk: 40, totalMati: 6 }` | `{ totalMasuk: 0, totalMati: 2 }` | `[]` |
+| Hitung `Neon Tetra`: `masuk = 40 > 0`, `(6 / 40) * 100 = 15.0` | `{ totalMasuk: 40, totalMati: 6 }` | `{ totalMasuk: 0, totalMati: 2 }` | `[{ jenisIkan: "Neon Tetra", totalMasuk: 40, totalMati: 6, tingkatKematian: 15.0, catatan: "Valid" }]` |
+| Hitung `Goldfish`: `masuk = 0`, guard pembagian nol aktif | `{ totalMasuk: 40, totalMati: 6 }` | `{ totalMasuk: 0, totalMati: 2 }` | `[..., { jenisIkan: "Goldfish", totalMasuk: 0, totalMati: 2, tingkatKematian: 0, catatan: "Belum ada data masuk" }]` |
+
+Output: `[{ jenisIkan: "Neon Tetra", totalMasuk: 40, totalMati: 6, tingkatKematian: 15.0, catatan: "Valid" }, { jenisIkan: "Goldfish", totalMasuk: 0, totalMati: 2, tingkatKematian: 0, catatan: "Belum ada data masuk" }]`.
