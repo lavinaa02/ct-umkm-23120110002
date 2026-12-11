@@ -143,7 +143,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.2 Sumber dan izin
 
-Wawancara dilakukan secara langsung (tatap muka) pada `PTS−4` terhadap 3 narasumber yang berkaitan dengan operasional toko ikan hias (`N1` pemilik toko, `N2` karyawan/penjaga toko, `N3` pemasok/supplier ikan hias). `<isi: status izin narasumber, misalnya Izin: ya (lisan)>`.
+Wawancara dilakukan secara langsung (tatap muka) pada `PTS−4` terhadap 3 narasumber yang berkaitan dengan operasional toko ikan hias (`N1` pemilik toko, `N2` karyawan/penjaga toko, `N3` pemasok/supplier ikan hias). Izin: ya (tertulis di chat untuk N1, N2, dan N3).
 
 ### 5.3A Narasumber
 

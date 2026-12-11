@@ -146,30 +146,66 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
+| PTS | 3 (target minimum: 5) | J01, J03 (target minimum: 3) | Pattern Recognition, Evaluation |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
 
 Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan seterusnya) dan lanjutkan nomornya di fase PAS.
 
-#### J01 · `<isi: judul singkat>`
+#### J01 · Menyusun pertanyaan wawancara sesuai aturan The Mom Test
 
-**Tanggal:** `<isi>`, minggu `<isi: misalnya PTS−4>`
+**Tanggal:** 2026-12-11, minggu PTS−4
 
-**Tujuan:** `<isi: apa yang ingin kamu dapatkan dan untuk file mana>`
+**Tujuan:** Membuat daftar pertanyaan wawancara berbasis kejadian nyata (*The Mom Test*) untuk narasumber kasus 98 sebelum melakukan wawancara langsung untuk `docs/01-data-lapangan.md`.
 
 **Prompt:**
 
-> (tool AI: `<isi>`) `<isi: salin persis>`
+> (tool AI: Antigravity) buatkan daftar pertanyaan wawancara sesuai aturan the mom test, sebanyak 5 soal yang sesuai dengan bank kasus yang sudah saya pilih
 
-**Ringkasan jawaban AI:** `<isi: maksimal 5 kalimat>`
+**Ringkasan jawaban AI:** AI membuatkan daftar pertanyaan wawancara untuk tiga narasumber (`N1` pemilik toko ikan hias, `N2` karyawan/penjaga toko, dan `N3` pemasok/supplier ikan hias) yang berfokus pada pencatatan stok, ikan mati, kepadatan akuarium, dan pengiriman, masing-masing berjumlah 6 pertanyaan (total 18 pertanyaan).
 
-**Penilaian saya:** `<isi: benar / salah / kurang>`
+**Penilaian saya:** kurang
 
-**Koreksi & alasan:** `<isi: jawaban yang benar, bukti pemeriksaan, dan file atau commit tempat koreksi dipakai>`
+**Koreksi & alasan:** Prompt secara eksplisit meminta 5 soal, tetapi hasil AI memberikan 6 soal per narasumber (`N1` soal 1–6, `N2` soal 7–12, dan `N3` soal 13–18). Selain itu, setelah wawancara dilakukan, pertanyaan perlu diseleksi ulang menjadi tepat 5 pertanyaan paling relevan per narasumber sesuai aturan di `docs/01-data-lapangan.md` (menghapus soal ke-4 pada `N1`, soal ke-11 pada `N2`, dan soal ke-15 pada `N3`). Hasil koreksi 5 pertanyaan per narasumber dipakai di `docs/01-data-lapangan.md` bagian `5.3A Narasumber`.
 
-**Pilar CT:** `<isi: Decomposition / Pattern Recognition / Abstraction / Algorithm Design / Evaluation>`
+**Pilar CT:** Pattern Recognition
+
+#### J02 · Pemeriksaan kesesuaian README.md tahap kickoff
+
+**Tanggal:** 2026-12-11, minggu PTS−4
+
+**Tujuan:** Memeriksa apakah isi `README.md` bagian 1–3 sudah sesuai dengan aturan kickoff sebelum melanjutkan ke `docs/01-data-lapangan.md`.
+
+**Prompt:**
+
+> (tool AI: Antigravity) periksa file readme.md apakah sudah sesuai
+
+**Ringkasan jawaban AI:** AI memeriksa isi `README.md` bagian 1–3, membandingkannya dengan `git remote` serta checklist di `docs/01-data-lapangan.md` dan bagian Daftar minimum. AI menyatakan bagian 1–3 sudah sesuai untuk tahap kickoff, tetapi memberi catatan bahwa `N3` (pemasok) perlu dipastikan kesesuaiannya dengan contoh peran di `docs/01-data-lapangan.md` serta mengingatkan bagian 5 dan 11 untuk PTS.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Tidak ada koreksi pada isi pemeriksaan; pengecekan ulang terhadap `README.md` baris 8–41 dan `docs/01-data-lapangan.md` baris 14 mengonfirmasi catatan AI tersebut sesuai dengan isi file di repo.
+
+**Pilar CT:** Evaluation
+
+#### J03 · Pengisian docs/01-data-lapangan.md dari hasil wawancara N1–N3
+
+**Tanggal:** 2026-12-11, minggu PTS−4
+
+**Tujuan:** Mengisi bagian 5 di `docs/01-data-lapangan.md` memakai jalur narasumber (`N1`–`N3`) dengan 5 pertanyaan dan jawaban ringkas per narasumber.
+
+**Prompt:**
+
+> (tool AI: Antigravity) pada bagian data lapangan.md tolong isikan jalur yang dipilih menggunakan narasumber dan isikan juga bagian N1-N3 dengan hasil wawancara yang sudah saya lakukan secara langsung [...] gunakan 5 saja jangan 6 soal dan jawaban, dan untuk jawabannya buat ringkas tetapi tetap sesuai dengan maknanya
+
+**Ringkasan jawaban AI:** AI mengisi `5.1` dengan `A (narasumber)`, menghapus `5.3B Transaksi`, memilih 5 dari 6 pertanyaan untuk `N1`, `N2`, dan `N3` dengan jawaban ringkas serta kutipan langsung, dan menyusun `5.4 Temuan awal` (`TA1`–`TA3`).
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Setelah diperiksa di file `docs/01-data-lapangan.md`, pada bagian `5.2 Sumber dan izin` (baris 146) masih tersisa teks template `<isi: status izin narasumber, misalnya Izin: ya (lisan)>` dan kolom `Realisasi` di `README.md` baris 39–41 masih tertulis `belum` meskipun data wawancara `N1`–`N3` sudah diisi. Koreksi dilakukan dengan melengkapi izin (`ya (tertulis di chat untuk N1, N2, dan N3)`) pada `docs/01-data-lapangan.md` baris 146 serta mengubah `Realisasi` menjadi `selesai, lihat docs/01` di `README.md` baris 39–41.
+
+**Pilar CT:** Pattern Recognition
 
 ### Fase PAS
 

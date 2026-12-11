@@ -36,9 +36,9 @@ Jalur yang saya pilih: narasumber
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | Pemilik toko ikan hias | Pihak yang bertanggung jawab atas pengelolaan stok, pencatatan ikan mati, dan operasional toko | tatap muka, PTS−4 | belum |
-| N2 | Karyawan atau penjaga toko | Pihak yang bertugas memberi pakan, membersihkan akuarium, dan memantau kondisi ikan | tatap muka, PTS-4 | belum |
-| N3 | Pemasok atau supplier ikan hias | Pihak yang memasok ikan dan mengetahui proses pengadaan serta jumlah stok ikan yang masuk | tatap muka, PTS-4 | belum |
+| N1 | Pemilik toko ikan hias | Pihak yang bertanggung jawab atas pengelolaan stok, pencatatan ikan mati, dan operasional toko | tatap muka, PTS−4 | selesai, lihat docs/01 |
+| N2 | Karyawan atau penjaga toko | Pihak yang bertugas memberi pakan, membersihkan akuarium, dan memantau kondisi ikan | tatap muka, PTS-4 | selesai, lihat docs/01 |
+| N3 | Pemasok atau supplier ikan hias | Pihak yang memasok ikan dan mengetahui proses pengadaan serta jumlah stok ikan yang masuk | tatap muka, PTS-4 | selesai, lihat docs/01 |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
