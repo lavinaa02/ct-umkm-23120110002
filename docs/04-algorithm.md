@@ -256,7 +256,7 @@ CATAT_MUTASI_IKAN(idAkuarium, tanggal, jenisIkan, tipeMutasi, jumlah, keterangan
 ### FW3 · Peringatan akuarium terlalu padat
 
 **Input:** Daftar `AKUARIUM` (`idAkuarium`, `namaAkuarium`, `kapasitasMaks`, `jumlahHidup`).
-**Output:** Daftar `daftarPeringatan` berisi akuarium yang melebihi kapasitas beserta nilai `kelebihan` dan label status kepadatan tiap akuarium, atau pesan jika daftar `AKUARIUM` kosong.
+**Output:** Daftar `daftarStatus` berisi status kepadatan tiap akuarium (`statusPadat`: `"Terlalu Padat"` / `"Penuh"` / `"Aman"`, `kelebihan`) dan `daftarPeringatan` berisi akuarium yang melebihi kapasitas, atau pesan jika daftar `AKUARIUM` kosong.
 
 **Flowchart**
 
@@ -266,17 +266,17 @@ flowchart TD
     I --> D1{"Daftar AKUARIUM kosong?"}
     D1 -- "Ya" --> E1["Tampilkan pesan: Belum ada data akuarium"]
     E1 --> X(["Selesai"])
-    D1 -- "Tidak" --> L0["daftarPeringatan <- []"]
+    D1 -- "Tidak" --> L0["daftarStatus <- []; daftarPeringatan <- []"]
     L0 --> D2{"Masih ada akuarium yang belum dicek?"}
     D2 -- "Ya" --> D3{"jumlahHidup > kapasitasMaks?"}
-    D3 -- "Ya" --> A1["kelebihan <- jumlahHidup - kapasitasMaks; status <- Terlalu Padat; tambah ke daftarPeringatan"]
+    D3 -- "Ya" --> A1["kelebihan <- jumlahHidup - kapasitasMaks; statusPadat <- Terlalu Padat; tambah ke daftarStatus dan daftarPeringatan"]
     A1 --> D2
     D3 -- "Tidak" --> D4{"jumlahHidup == kapasitasMaks?"}
-    D4 -- "Ya" --> A2["status <- Penuh"]
+    D4 -- "Ya" --> A2["kelebihan <- 0; statusPadat <- Penuh; tambah ke daftarStatus"]
     A2 --> D2
-    D4 -- "Tidak" --> A3["status <- Aman"]
+    D4 -- "Tidak" --> A3["kelebihan <- 0; statusPadat <- Aman; tambah ke daftarStatus"]
     A3 --> D2
-    D2 -- "Tidak" --> O["Tampilkan daftarPeringatan dan status tiap akuarium"]
+    D2 -- "Tidak" --> O["Tampilkan daftarStatus dan daftarPeringatan"]
     O --> X
 ```
 
@@ -285,19 +285,24 @@ flowchart TD
 ```text
 CEK_KEPADATAN_AKUARIUM(AKUARIUM)
   JIKA AKUARIUM kosong MAKA
-    KEMBALIKAN [], "Belum ada data akuarium"
+    KEMBALIKAN { daftarStatus: [], daftarPeringatan: [], pesan: "Belum ada data akuarium" }
+  daftarStatus ← []
   daftarPeringatan ← []
   UNTUK SETIAP aq DALAM AKUARIUM
     JIKA aq.jumlahHidup > aq.kapasitasMaks MAKA
       kelebihan ← aq.jumlahHidup - aq.kapasitasMaks
       statusPadat ← "Terlalu Padat"
-      TAMBAHKAN { idAkuarium: aq.idAkuarium, namaAkuarium: aq.namaAkuarium, kelebihan, statusPadat } ke daftarPeringatan
     SELAIN ITU
+      kelebihan ← 0
       JIKA aq.jumlahHidup == aq.kapasitasMaks MAKA
         statusPadat ← "Penuh"
       SELAIN ITU
         statusPadat ← "Aman"
-  KEMBALIKAN daftarPeringatan
+    item ← { idAkuarium: aq.idAkuarium, namaAkuarium: aq.namaAkuarium, kelebihan, statusPadat }
+    TAMBAHKAN item ke daftarStatus
+    JIKA statusPadat == "Terlalu Padat" MAKA
+      TAMBAHKAN item ke daftarPeringatan
+  KEMBALIKAN { daftarStatus, daftarPeringatan }
 ```
 
 **Kasus tepi**
