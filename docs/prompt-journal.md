@@ -146,7 +146,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | 3 (target minimum: 5) | J01, J03 (target minimum: 3) | Pattern Recognition, Evaluation |
+| PTS | 6 (target minimum: 5) | J01, J03 (target minimum: 3 — kurang 1 koreksi berbukti lagi) | Pattern Recognition, Evaluation, Decomposition, Abstraction, Algorithm Design |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
@@ -155,7 +155,7 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 #### J01 · Menyusun pertanyaan wawancara sesuai aturan The Mom Test
 
-**Tanggal:** 2026-12-11, minggu PTS−4
+**Tanggal:** 2026-12-10, minggu PTS−4
 
 **Tujuan:** Membuat daftar pertanyaan wawancara berbasis kejadian nyata (*The Mom Test*) untuk narasumber kasus 98 sebelum melakukan wawancara langsung untuk `docs/01-data-lapangan.md`.
 
@@ -206,6 +206,60 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 **Koreksi & alasan:** Setelah diperiksa di file `docs/01-data-lapangan.md`, pada bagian `5.2 Sumber dan izin` (baris 146) masih tersisa teks template `<isi: status izin narasumber, misalnya Izin: ya (lisan)>` dan kolom `Realisasi` di `README.md` baris 39–41 masih tertulis `belum` meskipun data wawancara `N1`–`N3` sudah diisi. Koreksi dilakukan dengan melengkapi izin (`ya (tertulis di chat untuk N1, N2, dan N3)`) pada `docs/01-data-lapangan.md` baris 146 serta mengubah `Realisasi` menjadi `selesai, lihat docs/01` di `README.md` baris 39–41.
 
 **Pilar CT:** Pattern Recognition
+
+#### J04 · Menetapkan Fitur Wajib Kasus 98 sebelum menyusun dekomposisi
+
+**Tanggal:** 2026-12-11, minggu PTS−3
+
+**Tujuan:** Memulai pengisian `docs/02-decomposition.md` dan `docs/03-pattern-abstraction.md` agar sejalan dengan Fitur Wajib bank kasus.
+
+**Prompt:**
+
+> (tool AI: Antigravity) oke eksekusi
+
+**Ringkasan jawaban AI:** AI memeriksa isi `docs/02-decomposition.md` dan `docs/03-pattern-abstraction.md`, lalu mendapati bahwa teks kolom Fitur Wajib dari bank kasus 98 belum ada di repo. Alih-alih menebak butir Fitur Wajib, AI meminta salinan teks Fitur Wajib bank kasus terlebih dahulu.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Tidak ada kesalahan; pengecekan terhadap `README.md` bagian 5 dan `docs/02-decomposition.md` bagian `5.1` membenarkan bahwa butir Fitur Wajib memang masih berupa placeholder `<isi>` sebelum diberikan.
+
+**Pilar CT:** Decomposition
+
+#### J05 · Penyusunan pohon masalah (`02`) serta pola dan model data (`03`) dari Fitur Wajib Kasus 98
+
+**Tanggal:** 2026-12-11, minggu PTS−2
+
+**Tujuan:** Mengisi bagian Fitur Wajib di `README.md`, pohon masalah di `docs/02-decomposition.md`, serta pola, model data, dan hal yang diabaikan di `docs/03-pattern-abstraction.md`.
+
+**Prompt:**
+
+> (tool AI: Antigravity) Toko ikan hias	Ikan yang mati tidak dicatat dan akuarium terlalu padat, stok di catatan lebih banyak dari ikan yang masih hidup	Data akuarium dan kapasitasnya, catat ikan masuk/terjual/mati per akuarium, peringatan akuarium terlalu padat, tingkat kematian per jenis ikan	Saran pemindahan ikan antarakuarium supaya tidak ada akuarium yang melebihi kapasitas	Stok & inventori
+
+**Ringkasan jawaban AI:** AI memecah kolom Fitur Wajib menjadi empat butir (`FW1`–`FW4`) dan satu `Bonus` di `README.md`, menyusun pohon masalah Mermaid 3 tingkat beserta tabel buktinya di `docs/02-decomposition.md`, serta menurunkan 3 pola (`P1`–`P3`), diagram entitas `AKUARIUM` dan `MUTASI_IKAN`, dan daftar hal yang diabaikan di `docs/03-pattern-abstraction.md`.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Hasil `FW1`–`FW4` sudah cocok dengan aturan pemisahan koma pada `README.md` baris 68, hitungan pola `P1`–`P3` cocok dengan data wawancara `N1`–`N3` di `docs/01-data-lapangan.md`, dan seluruh atribut pada `AKUARIUM` dan `MUTASI_IKAN` terhubung ke `FW1`–`FW4`, `Bonus`, atau pola. (Menunggu pengecekan lanjutan saat dipakai di `docs/04-algorithm.md`).
+
+**Pilar CT:** Abstraction
+
+#### J06 · Penyusunan flowchart, pseudocode, dan uji tangan di `docs/04-algorithm.md`
+
+**Tanggal:** 2026-12-11, minggu PTS−1
+
+**Tujuan:** Menyusun input/output, flowchart Mermaid, pseudocode, kasus tepi, dan uji tangan untuk seluruh Fitur Wajib (`FW1`–`FW4`) di `docs/04-algorithm.md`.
+
+**Prompt:**
+
+> (tool AI: Antigravity) lanjutkan
+
+**Ringkasan jawaban AI:** AI menyusun bagian `FW1` hingga `FW4` di `docs/04-algorithm.md` yang mencakup input/output berbasis atribut `AKUARIUM` dan `MUTASI_IKAN` dari `03-pattern-abstraction.md`, flowchart Mermaid (`Mulai`, `Selesai`, keputusan bercabang `Ya`/`Tidak`), pseudocode, 8 kasus tepi (`K1`–`K8`), serta uji tangan untuk `FW4`.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Flowchart memiliki node `Mulai` dan `Selesai`, setiap keputusan memiliki dua cabang berlabel, serta seluruh nama atribut (`idAkuarium`, `namaAkuarium`, `kapasitasMaks`, `jumlahHidup`, `catatanJenis`, `idMutasi`, `tanggal`, `jenisIkan`, `tipeMutasi`, `jumlah`, `keterangan`) konsisten dengan `docs/03-pattern-abstraction.md`.
+
+**Pilar CT:** Algorithm Design
 
 ### Fase PAS
 
