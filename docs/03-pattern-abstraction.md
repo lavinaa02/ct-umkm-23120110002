@@ -128,44 +128,55 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Pencatatan stok masuk, ikan terjual, dan ikan mati dilakukan terpisah sehingga jumlah ikan mati tidak langsung mengurangi stok hidup di catatan. | 2 dari 2 narasumber internal toko (`N1` dan `N2`) mencatat secara terpisah (stok belanja di HP oleh `N1`; foto ikan mati dan penjualan oleh `N2`); 1 dari 2 (`N1`) melaporkan selisih stok 1–5 ekor saat cek ulang Senin & Kamis. | `N1` (Q1, Q2, Q3), `N2` (Q2, Q3) | Setiap mutasi `masuk`, `terjual`, dan `mati` dicatat per akuarium (FW2) agar `jumlahHidup` pada entitas `AKUARIUM` langsung terbarui tanpa menunggu cek ulang mingguan. |
+| P2 | Akuarium menjadi terlalu padat setiap stok baru datang/belanja sehingga ikan rentan mati dan harus dipindah ke akuarium lain yang masih muat. | 2 dari 2 narasumber internal toko (`N1` dan `N2`) mengalami kepenuhan akuarium saat kiriman/belanja baru dan langsung memindahkan ikan antarakuarium; 2 dari 3 narasumber (`N1`, `N2`) menyebut kepadatan memicu risiko kematian akibat kekurangan oksigen. | `N1` (Q4, Q5), `N2` (Q4) | Entitas `AKUARIUM` wajib menyimpan `kapasitasMaks` dan `jumlahHidup` (FW1) untuk memicu peringatan otomatis saat `jumlahHidup > kapasitasMaks` (FW3) dan menjadi dasar saran pemindahan antarakuarium (Bonus). |
+| P3 | Kematian ikan tidak merata antarjenis dan sering terjadi pada jenis yang sensitif terhadap kepadatan maupun perubahan kondisi air saat baru masuk. | 3 dari 3 narasumber (`N1`, `N2`, `N3`) melaporkan kejadian ikan mati; 2 dari 3 narasumber (`N2`, `N3`) menyebut jenis spesifik yang rentan mati (*goldfish* karena padat/kurang oksigen; *nila merah* di perjalanan; *neon tetra* karena perubahan pH dan suhu). | `N1` (Q2, Q5), `N2` (Q4, Q5), `N3` (Q2, Q4) | Setiap baris `MUTASI_IKAN` menyimpan `jenisIkan` dan `tipeMutasi` sehingga sistem dapat menghitung persentase kematian per jenis ikan dari total stok masuk (FW4). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
-
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    AKUARIUM ||--o{ MUTASI_IKAN : "mencatat"
+    AKUARIUM {
+        string idAkuarium PK "misal AQ-01"
+        string namaAkuarium
+        int kapasitasMaks "batas ekor per akuarium"
+        int jumlahHidup "stok hidup terkini"
+        string catatanJenis "kelompok ikan utama"
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    MUTASI_IKAN {
+        string idMutasi PK "misal M-001"
+        string idAkuarium "referensi AKUARIUM"
+        date tanggal
+        string jenisIkan
+        string tipeMutasi "masuk, terjual, mati"
+        int jumlah
+        string keterangan
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): Satu `AKUARIUM` dapat mencatat nol atau banyak `MUTASI_IKAN` (masuk, terjual, atau mati), sedangkan setiap catatan `MUTASI_IKAN` selalu merujuk ke tepat satu `AKUARIUM`.
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| `AKUARIUM` | `idAkuarium` (PK) | teks | `AQ-01` | FW1, FW2, FW3, Bonus |
+| `AKUARIUM` | `namaAkuarium` | teks | `Aquascape A` | FW1, FW3, Bonus |
+| `AKUARIUM` | `kapasitasMaks` | angka | `30` | FW1, FW3, Bonus, P2 |
+| `AKUARIUM` | `jumlahHidup` | angka | `24` | FW1, FW2, FW3, Bonus, P1, P2 |
+| `AKUARIUM` | `catatanJenis` | teks | `Neon Tetra & Aquascape` | FW1, Bonus |
+| `MUTASI_IKAN` | `idMutasi` (PK) | teks | `M-001` | FW2 |
+| `MUTASI_IKAN` | `idAkuarium` | teks | `AQ-01` | FW2, FW3, Bonus |
+| `MUTASI_IKAN` | `tanggal` | tanggal | `2026-12-11` | FW2, P1 |
+| `MUTASI_IKAN` | `jenisIkan` | teks | `Neon Tetra` | FW2, FW4, P3 |
+| `MUTASI_IKAN` | `tipeMutasi` | teks | `mati` (pilihan: `masuk`, `terjual`, `mati`) | FW2, FW4, P1 |
+| `MUTASI_IKAN` | `jumlah` | angka | `3` | FW2, FW3, FW4, P1 |
+| `MUTASI_IKAN` | `keterangan` | teks | `Adaptasi pH air baru` | FW2, P3 |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Harga beli, harga jual, dan omzet rupiah per transaksi | Tidak dibaca oleh FW1–FW4 maupun Tantangan Bonus; fokus kasus adalah selisih stok hidup, kepadatan akuarium, dan tingkat kematian jenis ikan (nota belanja sudah ditangani di luar aplikasi sesuai `N3` Q5). |
+| Data pribadi pemilik, karyawan, pemasok, dan pelanggan preorder (nama lengkap, nomor HP) | Melanggar aturan privasi (`README` bagian 12) dan tidak dibutuhkan oleh FW1–FW4 maupun Bonus; riwayat preorder cukup dicatat di luar aplikasi (`N1` wawancara awal) dan identitas tidak disimpan. |
+| Pengukuran parameter air harian (angka pH, suhu, dan jadwal kuras air) | Meskipun perubahan pH/suhu (`N3` Q4) dan pematian pompa (`N2` Q5) memicu kematian, tidak ada FW yang menghitung kualitas air; penyebab kematian cukup ditulis ringkas pada `keterangan` di `MUTASI_IKAN`. |
+| Penyimpanan file foto ikan mati | Penjaga toko memotret ikan mati (`N2` Q2) sebagai dokumentasi di HP, tetapi menyimpan berkas gambar di `localStorage` memberatkan penyimpanan dan tidak dipakai oleh FW1–FW4. |
