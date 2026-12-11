@@ -146,7 +146,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
-| PTS | 6 (target minimum: 5) | J01, J03 (target minimum: 3 — kurang 1 koreksi berbukti lagi) | Pattern Recognition, Evaluation, Decomposition, Abstraction, Algorithm Design |
+| PTS | 5 | J01, J03 | Pattern Recognition, Evaluation, Decomposition, Abstraction |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 
 ### Fase PTS
@@ -242,24 +242,6 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 **Koreksi & alasan:** Hasil `FW1`–`FW4` sudah cocok dengan aturan pemisahan koma pada `README.md` baris 68, hitungan pola `P1`–`P3` cocok dengan data wawancara `N1`–`N3` di `docs/01-data-lapangan.md`, dan seluruh atribut pada `AKUARIUM` dan `MUTASI_IKAN` terhubung ke `FW1`–`FW4`, `Bonus`, atau pola. (Menunggu pengecekan lanjutan saat dipakai di `docs/04-algorithm.md`).
 
 **Pilar CT:** Abstraction
-
-#### J06 · Penyusunan flowchart, pseudocode, dan uji tangan di `docs/04-algorithm.md`
-
-**Tanggal:** 2026-12-11, minggu PTS−1
-
-**Tujuan:** Menyusun input/output, flowchart Mermaid, pseudocode, kasus tepi, dan uji tangan untuk seluruh Fitur Wajib (`FW1`–`FW4`) di `docs/04-algorithm.md`.
-
-**Prompt:**
-
-> (tool AI: Antigravity) lanjutkan
-
-**Ringkasan jawaban AI:** AI menyusun bagian `FW1` hingga `FW4` di `docs/04-algorithm.md` yang mencakup input/output berbasis atribut `AKUARIUM` dan `MUTASI_IKAN` dari `03-pattern-abstraction.md`, flowchart Mermaid (`Mulai`, `Selesai`, keputusan bercabang `Ya`/`Tidak`), pseudocode, 8 kasus tepi (`K1`–`K8`), serta uji tangan untuk `FW4`.
-
-**Penilaian saya:** benar
-
-**Koreksi & alasan:** Flowchart memiliki node `Mulai` dan `Selesai`, setiap keputusan memiliki dua cabang berlabel, serta seluruh nama atribut (`idAkuarium`, `namaAkuarium`, `kapasitasMaks`, `jumlahHidup`, `catatanJenis`, `idMutasi`, `tanggal`, `jenisIkan`, `tipeMutasi`, `jumlah`, `keterangan`) konsisten dengan `docs/03-pattern-abstraction.md`.
-
-**Pilar CT:** Algorithm Design
 
 ### Fase PAS
 
