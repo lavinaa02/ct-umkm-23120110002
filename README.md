@@ -205,12 +205,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `Antigravity` |
+| Saya pakai untuk | `Menyusun pertanyaan wawancara, memeriksa kecocokan README, merapikan catatan wawancara, menyusun pohon masalah, pola/model data, serta flowchart dan pseudocode` |
+| Tidak saya pakai untuk | `Mengarang jawaban narasumber, mengarang entri journal fiktif, atau menggantikan wawancara lapangan langsung` |
+| Jumlah entri journal / kesalahan AI ditemukan | `5 entri / 2 kesalahan (J01, J03)` |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: `Saya memahami isi seluruh dokumen rancangan di repo ini (data wawancara N1–N3, pohon masalah, pola dan model data AKUARIUM–MUTASI_IKAN, serta alur pseudocode FW1–FW4) dan siap menjelaskannya saat tanya jawab tanpa bantuan AI.`
 
 ## 12. Privasi
 
