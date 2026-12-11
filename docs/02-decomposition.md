@@ -96,35 +96,40 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `Data akuarium dan kapasitasnya` |
+| FW2 | `catat ikan masuk/terjual/mati per akuarium` |
+| FW3 | `peringatan akuarium terlalu padat` |
+| FW4 | `tingkat kematian per jenis ikan` |
 
 ### 5.2 Pohon masalah
 
-Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini adalah batas minimum.
-
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Pemilik toko ikan hias merugi karena selisih stok dan kematian ikan saat tidak dilakukan pencatatan ikan mati serta kepadatan akuarium melebihi batas ketika ikan baru datang atau saat penjualan berlangsung"]
+    R --> A["1. Pengelolaan kapasitas dan kedatangan ikan"]
+    R --> B["2. Pencatatan pergerakan stok per akuarium"]
+    R --> C["3. Pemantauan kematian dan evaluasi jenis ikan"]
+    A --> A1["1.1 Tetapkan batas daya tampung setiap akuarium"]
+    A --> A2["1.2 Awasi kepadatan akuarium saat stok baru masuk"]
+    A1 --> A11["1.1.1 Simpan data akuarium dan kapasitas maksimalnya (FW1)"]
+    A2 --> A21["1.2.1 Tampilkan peringatan jika isi akuarium melebihi kapasitas (FW3)"]
+    A2 --> A22["1.2.2 Pindahkan sebagian ikan ke akuarium lain yang masih muat"]
+    B --> B1["2.1 Rekam setiap mutasi ikan di masing-masing akuarium"]
+    B --> B2["2.2 Bandingkan catatan stok dengan ikan hidup di akuarium"]
+    B1 --> B11["2.1.1 Catat jumlah ikan masuk, terjual, dan mati per akuarium (FW2)"]
+    B2 --> B21["2.2.1 Cek ulang sisa stok setiap hari Senin dan Kamis"]
+    C --> C1["3.1 Tangani ikan mati saat pembersihan pagi dan pengiriman"]
+    C --> C2["3.2 Evaluasi jenis ikan yang paling rentan mati"]
+    C1 --> C11["3.1.1 Ambil ikan mati dan dokumentasikan jenisnya sebelum dibuang"]
+    C2 --> C21["3.2.1 Hitung tingkat kematian per jenis ikan dari total stok masuk (FW4)"]
+    classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
+    class A11,B11,A21,C21 fw
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. Pengelolaan kapasitas dan kedatangan ikan | `N1` (Q4, Q5): kepenuhan terjadi tiap pengiriman hari Senin dan Kamis (aquascape) dan ikan segera dipindahkan karena berisiko mati; `N2` (Q4): ikan jenis goldfish rentan kekurangan oksigen saat padat sehingga dipindahkan ke akuarium yang masih muat. |
+| 2. Pencatatan pergerakan stok per akuarium | `N1` (Q1, Q2, Q3): stok dicatat di handphone saat belanja dan dicek ulang Senin & Kamis, namun sering selisih 1–5 ekor karena ikan mati dihitung dari selisih stok awal dengan sisa di akuarium; `N2` (Q3): ikan keluar dicatat saat terjual; `N3` (Q1, Q5): pengiriman disortir dan dicatat di nota belanja. |
+| 3. Pemantauan kematian dan evaluasi jenis ikan | `N2` (Q1, Q2, Q5): ikan mati diambil pagi hari, difoto, dan dicatat jenisnya, serta pernah mati satu akuarium karena pompa tercabut; `N3` (Q2, Q4): 100 ekor nila merah mati di perjalanan dalam sebulan terakhir, dan neon tetra paling sering dilaporkan mati setelah baru masuk akuarium karena perubahan pH dan suhu. |
