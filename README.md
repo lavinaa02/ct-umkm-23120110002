@@ -1,4 +1,4 @@
-# `Toko Ikan Hias: Catatan Stok & Kepadatan Akuarium`
+# Toko Ikan Hias: Catatan Stok & Kepadatan Akuarium
 
 > [!IMPORTANT]
 > **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
@@ -7,13 +7,13 @@
 
 ## 1. Identitas
 
-Repo ini harus **Public** dengan nama `ct-umkm-23120110002`, supaya dosen bisa membukanya tanpa undangan. Nama lengkap tidak perlu ditulis di sini karena sudah ada di Edlink.
+Repo ini harus **Public** dengan nama ct-umkm-23120110002, supaya dosen bisa membukanya tanpa undangan. Nama lengkap tidak perlu ditulis di sini karena sudah ada di Edlink.
 
 | | |
 |---|---|
-| NIM | `23120110002` |
-| Nama panggilan (opsional) | `lala` |
-| Repo | `https://github.com/lavinaa02/ct-umkm-23120110002` |
+| NIM | 23120110002 |
+| Nama panggilan (opsional) | lala |
+| Repo | https://github.com/lavinaa02/ct-umkm-23120110002 |
 
 ## 2. Kasus
 
@@ -21,24 +21,24 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 | | |
 |---|---|
-| Nomor kasus | `98` |
-| Jenis UMKM | `Toko ikan hias` |
-| Kelompok kasus | `Stok & inventori` |
-| Masalah utama (bank kasus) | `Ikan yang mati tidak dicatat dan akuarium terlalu padat, stok di catatan lebih banyak dari ikan yang masih hidup` |
-| Masalah utama (kalimatku) | `Pemilik toko ikan hias merugi karena selisih stok dan kematian ikan saat tidak dilakukan pencatatan ikan mati serta kepadatan akuarium melebihi batas ketika ikan baru datang atau saat penjualan berlangsung.` |
-| Tantangan Bonus | `Saran pemindahan ikan antarakuarium supaya tidak ada akuarium yang melebihi kapasitas` |
+| Nomor kasus | 98 |
+| Jenis UMKM | Toko ikan hias |
+| Kelompok kasus | Stok & inventori |
+| Masalah utama (bank kasus) | Ikan yang mati tidak dicatat dan akuarium terlalu padat, stok di catatan lebih banyak dari ikan yang masih hidup |
+| Masalah utama (kalimatku) | Pemilik toko ikan hias merugi karena selisih stok dan kematian ikan saat tidak dilakukan pencatatan ikan mati serta kepadatan akuarium melebihi batas ketika ikan baru datang atau saat penjualan berlangsung. |
+| Tantangan Bonus | Saran pemindahan ikan antarakuarium supaya tidak ada akuarium yang melebihi kapasitas |
 
 ## 3. Data lapangan: rencana dan realisasi
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `narasumber`
+Jalur yang saya pilih: narasumber
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `Pemilik toko ikan hias` | `Pihak yang bertanggung jawab atas pengelolaan stok, pencatatan ikan mati, dan operasional toko` | `tatap muka, PTS−4` | `belum` |
-| N2 | `Karyawan atau penjaga toko` | `Pihak yang bertugas memberi pakan, membersihkan akuarium, dan memantau kondisi ikan` | `tatap muka, PTS-4` | `belum` |
-| N3 | `Pemasok atau supplier ikan hias` | `Pihak yang memasok ikan dan mengetahui proses pengadaan serta jumlah stok ikan yang masuk` | `tatap muka, PTS-4` | `belum` |
+| N1 | Pemilik toko ikan hias | Pihak yang bertanggung jawab atas pengelolaan stok, pencatatan ikan mati, dan operasional toko | tatap muka, PTS−4 | belum |
+| N2 | Karyawan atau penjaga toko | Pihak yang bertugas memberi pakan, membersihkan akuarium, dan memantau kondisi ikan | tatap muka, PTS-4 | belum |
+| N3 | Pemasok atau supplier ikan hias | Pihak yang memasok ikan dan mengetahui proses pengadaan serta jumlah stok ikan yang masuk | tatap muka, PTS-4 | belum |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 

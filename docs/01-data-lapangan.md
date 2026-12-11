@@ -139,102 +139,75 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+`A (narasumber)`
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Wawancara dilakukan secara langsung (tatap muka) pada `PTS−4` terhadap 3 narasumber yang berkaitan dengan operasional toko ikan hias (`N1` pemilik toko, `N2` karyawan/penjaga toko, `N3` pemasok/supplier ikan hias). `<isi: status izin narasumber, misalnya Izin: ya (lisan)>`.
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+### 5.3A Narasumber
 
 #### N1
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Pemilik toko ikan hias |
+| Hubungan dengan kasus | Pemilik yang bertanggung jawab atas pengelolaan stok, pencatatan ikan mati, dan operasional toko |
+| Cara dan lama | Tatap muka, 15 menit |
+| Izin | ya tertulis di chat |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Sekarang jumlah stok ikan di toko dicatat di mana dan kapan terakhir kali dicek ulang? | Stok dicatat di handphone setiap kali belanja, lalu dicek ulang seminggu dua kali setiap hari Senin dan Kamis. |
+| 2 | Kapan terakhir kali catatan stok berbeda dengan jumlah ikan hidup di akuarium? Ceritakan kejadiannya dan berapa selisihnya waktu itu? | Sering terjadi karena ikan berisiko mati; selisihnya berkisar 1–5 ekor mati dari jumlah stok. |
+| 3 | Selama seminggu terakhir, berapa kali ada ikan yang mati di akuarium dan bagaimana proses pencatatannya saat itu? | Ikan mati diketahui dari selisih antara jumlah ikan yang tersisa di akuarium dan stok awal saat ikan masuk ke toko. |
+| 4 | Saat kiriman ikan baru datang dalam jumlah banyak, kapan terakhir kali akuarium menjadi terlalu penuh? Akuarium jenis apa dan berapa ekor yang dimasukkan saat itu? | Terjadi setiap pengiriman hari Senin dan Kamis, khususnya pada akuarium ikan hias aquascape. |
+| 5 | Kalau ada akuarium yang sudah terlalu padat, langkah apa yang biasanya dilakukan pada kejadian terakhir? Apakah ikannya dipindahkan atau dibiarkan dulu? | Ikan segera dipindahkan karena akuarium yang terlalu padat berisiko kematian tinggi dan membutuhkan tambahan oksigen. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "segera dipindahkan sangat beresiko apabila ikan di aquarium padat resiko kematian nya tinggi dan membutuhkan tambahan oksigen"
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Karyawan atau penjaga toko |
+| Hubungan dengan kasus | Petugas yang memberi pakan, membersihkan akuarium, melayani pembeli, dan memantau kondisi ikan |
+| Cara dan lama | Tatap muka, 10 menit |
+| Izin | ya, tertulis di chat |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Setiap pagi saat membuka toko atau memberi pakan, bagaimana cara mengecek dan membuang ikan yang mati? Kemarin atau minggu ini ada berapa ekor yang ditemukan mati? | Jika ditemukan ikan mati, segera diambil dan dibuang agar tidak menularkan penyakit ke ikan lain. |
+| 2 | Ketika menemukan ikan mati saat membersihkan akuarium, apakah langsung dicatat atau hanya dilaporkan lisan? Kapan terakhir kali lupa mencatat atau melaporkannya? | Ikan mati didokumentasikan lewat foto lalu dicatat jenis ikan apa saja yang mati pada hari tersebut. |
+| 3 | Saat melayani pembeli yang membeli banyak ekor sekaligus, pernahkah kesulitan menghitung sisa ikan di akuarium yang padat? Kapan terakhir kali itu terjadi? | Tidak kesulitan, karena setiap ikan yang keluar/terjual dicatat sehingga sisa stok di akuarium tetap diketahui. |
+| 4 | Kapan terakhir kali memindahkan ikan dari satu akuarium ke akuarium lain karena kepenuhan? Jenis ikan apa dan dipindahkan ke mana? | Dilakukan setiap sehabis belanja jika akuarium terlihat padat—terutama jenis goldfish yang rentan kekurangan oksigen—lalu dipindahkan ke akuarium yang masih muat. |
+| 5 | Minggu lalu, pernahkah ada ikan yang mati beruntun di satu akuarium? Berapa lama sejak ikan dimasukkan ke akuarium itu sampai kejadiannya? | Pernah terjadi pada ikan stok lama hingga mati satu akuarium karena colokan mesin pompa tidak sengaja tercabut. |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: "Pernah, sudah lama ikan stok lama, mati satu aquarium dikarenakan kelalaian sendiri salah mencabut colokan mesin pompa sehingga pompa mati ikan ikut mati satu aquarium"
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Pemasok / supplier ikan hias |
+| Hubungan dengan kasus | Pemasok yang menangani pengiriman stok ikan, serah terima, dan catatan pengadaan |
+| Cara dan lama | Tatap muka, 10 menit |
+| Izin | ya, tertulis di chat |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Saat mengantar stok ikan ke toko, bagaimana cara serah terima dan pencatatan jumlah ikannya pada pengiriman terakhir? | Ikan disortir terlebih dahulu sesuai jenis yang keluar dan jumlah (quantity) yang dipesan. |
+| 2 | Dalam 1 bulan terakhir, berapa kali ada ikan yang mati di perjalanan atau baru mati sesaat setelah sampai di toko? Bagaimana pencatatannya saat serah terima? | Dalam sebulan terakhir ada 2 plastik besar (100 ekor ikan nila merah, @50 ekor) mati di perjalanan karena terlalu lama dan panas di mobil pikap; serah terima dilakukan setelah pesanan terpenuhi. |
+| 3 | Ketika toko memesan ulang jenis ikan tertentu, pernahkah terjadi pesanan datang lebih cepat atau jumlahnya berlebih karena pemilik/toko mengira stok di toko masih banyak atau malah sudah habis? Ceritakan kejadian terakhirnya. | Tidak pernah, karena pemilik toko selalu mengecek stok yang ada di toko terlebih dahulu sebelum memesan kebutuhan ikan. |
+| 4 | Dari pengalaman antar ke toko-toko ikan hias, jenis ikan apa yang paling sering dilaporkan mati setelah baru masuk akuarium dalam sebulan terakhir? | Ikan neon tetra, karena sulit beradaptasi di awal akibat perubahan pH air dan suhu. |
+| 5 | Saat pengiriman terakhir, bukti atau catatan apa yang disimpan oleh pemasok dan yang diberikan ke pihak toko? | Dokumentasi dari driver, daftar jumlah ikan yang dipesan dan dikirim, serta nota belanja sebelum transaksi. |
 
-Kutipan langsung: "`<isi>`"
-
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+Kutipan langsung: "Dalam satu bulan terakhir ada 2 plastik besar yang mati di perjalanan dikarenakan terlalu lama dan panas di dalam mobil pick up dengan jumlah 100 satu plastik berjumlah 50 ekor ikan Nila merah, serah terima dilakukan setelah pesanan kosumen di penuhi."
 
 ### 5.4 Temuan awal
 
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | Catatan stok di handphone dicek tiap Senin dan Kamis, namun selisih 1–5 ekor sering terjadi karena ikan mati dihitung dari perbandingan stok awal dengan sisa di akuarium; penjaga toko mendokumentasikan foto dan mencatat jenis ikan mati harian. | N1, N2 |
+| TA2 | Kepenuhan akuarium muncul saat kiriman datang tiap Senin dan Kamis (aquascape) atau sehabis belanja (misalnya goldfish yang rentan kurang oksigen), sehingga ikan harus segera dipindah ke akuarium lain; selain itu pernah ada kematian satu akuarium karena pompa tercabut. | N1, N2 |
+| TA3 | Pada pengiriman, dalam sebulan terakhir ada 100 ekor ikan nila merah (2 plastik besar) mati di perjalanan karena panas dan durasi di pikap, sedangkan neon tetra paling sering dilaporkan mati setelah baru masuk akuarium karena perubahan pH dan suhu. | N3 |
